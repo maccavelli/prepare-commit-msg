@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/maccavelli/go-llmprovider-sdk v1.29.0
-	github.com/maccavelli/go-selfupdate-lib v1.26.3
+	github.com/maccavelli/go-selfupdate-lib v1.26.4
 )
 
 require (

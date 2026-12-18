@@ -291,3 +291,25 @@ Added; no earlier line of this record is rewritten. The status line and the
 | No `.go` file changes (MADR D4) | met | the seven files of `d377e88` include none |
 | No tag, release or installed binary | met | CI's Publish GitHub Release skipped; nothing installed |
 | CI green on `main` | met | run 44604053367 attempt 2, with the macOS capacity fault re-run once |
+
+## Amendment 2026-12-18 — v1.26.4 pin move
+
+Amendment to the completed plan, not a new phase: the owner asked to move
+the library pin to the current release. The dependency this plan moved is
+now `v1.26.4`, the current release, peeled commit
+`70358cb2fdef26c66c2e7fb1d16d0829f44c409b` (annotated tag object
+`9d09f5fd525c6ff87ace933a2dcd89c44131050e`, tagger 2026-12-11).
+
+* Scope: `go.mod`, `go.sum`, the two `uses:` pins and the comment above the
+  build job in `.github/workflows/ci.yml`, `docs/guides/cicd-operations.md`,
+  and the amendment to the associated MADR. Nothing else.
+* `git diff v1.26.3 v1.26.4 -- .github/workflows/` in the library touches
+  only its `ci.yml` (golangci-lint `v2.15.0`, floor toolchain `go1.26.12`);
+  `build-selfupdate-release.yml` and `publish-selfupdate-release.yml` are
+  byte-identical between the two tags, so the publish path this plan
+  verified is unchanged.
+* Verified 2026-12-18: `go mod tidy` clean, `go build ./...` and
+  `go test ./...` exit 0. The `make pre-add-check`-class gates were not
+  re-run; the change matches this plan's Phase 1 shape (module commands plus
+  pin lines) plus the guide edit.
+* No release is cut by this amendment. The next tag builds with the new pin.

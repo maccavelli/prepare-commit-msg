@@ -107,15 +107,15 @@ jobs:
     needs: [go, go-native]
     permissions:
       contents: read
-    # Both workflows are pinned to the commit of go-selfupdate-lib v1.26.3,
-    # the version go.mod requires. The publish path (the publish workflow
-    # file and the scripts it runs) is unchanged from v1.24.0's and v1.26.0's,
-    # which have published live (this repository's v1.11.0, run 42434050386),
-    # so 0010-MADR D2's rule, as amended, holds
+    # Both workflows are pinned to the commit of go-selfupdate-lib v1.26.4,
+    # the version go.mod requires. The two release workflow files are
+    # unchanged between v1.26.3 and v1.26.4 (the release moved the library's
+    # own toolchain and floor only), so 0010-MADR D2's rule, as amended,
+    # holds as recorded in
     # (docs/decisions/0032-MADR-adopt-go-1-27-4-and-go-selfupdate-lib-v1-26-3.md
     # D3; docs/decisions/0031-MADR-adopt-go-llmprovider-sdk-v1-29-0-and-go-selfupdate-lib-v1-26-0.md
     # D2; docs/decisions/0010-MADR-adopt-go-selfupdate-lib-v1-9-0.md D2, A1).
-    uses: maccavelli/go-selfupdate-lib/.github/workflows/build-selfupdate-release.yml@1dffdc9dee24a7534513dc51c9039408be37c09b # v1.26.3
+    uses: maccavelli/go-selfupdate-lib/.github/workflows/build-selfupdate-release.yml@70358cb2fdef26c66c2e7fb1d16d0829f44c409b # v1.26.4
     with:
       spec-path: selfupdate-release.json
 
@@ -130,7 +130,7 @@ jobs:
       contents: write
       id-token: write
       attestations: write
-    uses: maccavelli/go-selfupdate-lib/.github/workflows/publish-selfupdate-release.yml@1dffdc9dee24a7534513dc51c9039408be37c09b # v1.26.3
+    uses: maccavelli/go-selfupdate-lib/.github/workflows/publish-selfupdate-release.yml@70358cb2fdef26c66c2e7fb1d16d0829f44c409b # v1.26.4
     with:
       artifact-name: ${{ needs.build.outputs.artifact-name }}
       products-json: ${{ needs.build.outputs.products-json }}

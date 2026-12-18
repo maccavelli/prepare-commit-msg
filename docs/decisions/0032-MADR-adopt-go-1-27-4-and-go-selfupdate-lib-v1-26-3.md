@@ -224,3 +224,31 @@ advisory open on `main` for no stated reason.
   `0045-MADR-move-toolchain-to-go-1-27-4-and-floor-to-1-26-11.md`.
 * The implementation:
   [0032-PLAN-adopt-go-1-27-4-and-go-selfupdate-lib-v1-26-3.md](0032-PLAN-adopt-go-1-27-4-and-go-selfupdate-lib-v1-26-3.md).
+
+## Amendment 2026-12-18: the pin moves to v1.26.4
+
+The decision stands; the pin moved. Nothing else in this record changes.
+
+* `v1.26.3...v1.26.4` (read at the tags): the library's own `ci.yml`
+  (golangci-lint `v2.14.0` → `v2.15.0`, floor toolchain `go1.26.11` →
+  `go1.26.12`), its `go.mod` (`toolchain go1.27.5`), two
+  `internal/service/servicetest` lifecycle tests with their fixtures, and
+  docs. No exported API and no behaviour change on any path this repository
+  uses. Neither release workflow changed: `git diff v1.26.3 v1.26.4 --
+  .github/workflows/` touches only `ci.yml`, so the pin
+  rule's premise (0010-MADR D2, as amended) holds as written.
+* The peeled `v1.26.4` commit is `70358cb2fdef26c66c2e7fb1d16d0829f44c409b`
+  (annotated tag object `9d09f5fd525c6ff87ace933a2dcd89c44131050e`, tagger
+  2026-12-11). Verified with `git rev-parse` / `git rev-parse v1.26.4^{}` in
+  a clone of the library.
+* `v1.26.4`'s floor is `go 1.26.12`; this repository builds with `go 1.27.4`
+  (`go.mod`), so the floor move reaches nothing here.
+* Changed in this repository: `go.mod` and `go.sum`
+  (`v1.26.3` → `v1.26.4`), the two `uses:` pins and the comment above the
+  build job in `.github/workflows/ci.yml` (`70358cb2… # v1.26.4`), and
+  `docs/guides/cicd-operations.md`. `go mod tidy` clean; `go build ./...`
+  and `go test ./...` pass (2026-12-18).
+* `dist/` binaries from earlier builds are untouched; release builds happen
+  in CI.
+* The rows in `docs/README.md` keep pointing at this record; its title
+  names `v1.26.3` as history and is kept as written.
